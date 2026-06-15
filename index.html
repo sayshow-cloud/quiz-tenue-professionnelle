@@ -1,0 +1,382 @@
+98 % de l'espace de stockage utilisés … Si votre espace de stockage est saturé, vous ne pourrez plus enregistrer dans Drive ni sauvegarder dans Google Photos. Profitez de 100 Go de stockage pour 1,99 € 0,49 €/mois pendant 3 mois (tarif personnalisé).
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a3d62" />
+<title>Tenue professionnelle — Testez vos connaissances</title>
+<meta name="description" content="Mini-quiz sur la tenue professionnelle des soignants et la prévention du risque infectieux (SF2H 2017)." />
+<style>
+  :root{
+    --blue:#1166a8;
+    --blue-deep:#0a3d62;
+    --blue-soft:#e8f2fb;
+    --green:#1f9d57;
+    --green-soft:#e6f6ec;
+    --red:#d8473b;
+    --red-soft:#fdecea;
+    --ink:#13212e;
+    --muted:#5c7080;
+    --line:#e2ebf2;
+    --bg:#f3f8fc;
+    --card:#ffffff;
+    --shadow:0 10px 30px -12px rgba(10,61,98,.28);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 520px at 50% -10%, #dcecfb 0%, rgba(220,236,251,0) 60%),
+      var(--bg);
+    min-height:100dvh;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 28px);
+  }
+  .wrap{max-width:540px;margin:0 auto}
+
+  /* ---------- Header ---------- */
+  header{padding:30px 4px 14px;text-align:center}
+  .crest{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--blue);background:var(--blue-soft);
+    padding:7px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .crest svg{width:15px;height:15px}
+  h1{font-size:25px;line-height:1.18;letter-spacing:-.01em;color:var(--blue-deep)}
+  h1 .accent{color:var(--green)}
+  .sub{margin-top:10px;color:var(--muted);font-size:14.5px;max-width:380px;margin-left:auto;margin-right:auto}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px 22px;margin-top:20px;
+  }
+
+  /* ---------- Intro ---------- */
+  .pill-row{display:flex;flex-direction:column;gap:12px;margin:18px 0 22px}
+  .feat{display:flex;gap:12px;align-items:flex-start}
+  .feat .ic{
+    flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--green-soft);color:var(--green);
+  }
+  .feat .ic svg{width:20px;height:20px}
+  .feat b{display:block;font-size:14.5px;color:var(--blue-deep)}
+  .feat span{font-size:13px;color:var(--muted)}
+
+  .btn{
+    -webkit-appearance:none;appearance:none;border:0;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:700;
+    width:100%;padding:16px;border-radius:14px;
+    background:var(--blue);color:#fff;letter-spacing:.01em;
+    transition:transform .12s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow:0 8px 18px -8px rgba(17,102,168,.7);
+  }
+  .btn:hover{background:#0e5b96}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{background:var(--blue-soft)}
+  .btn:focus-visible{outline:3px solid #98c6ec;outline-offset:2px}
+
+  .meta{margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  /* ---------- Progress ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .step{font-size:12.5px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em}
+  .count{font-size:12.5px;color:var(--muted)}
+  .bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:999px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+  /* ---------- Question ---------- */
+  .q{font-size:19px;line-height:1.32;color:var(--blue-deep);font-weight:700;margin:22px 0 6px}
+  .opts{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+  .opt{
+    -webkit-appearance:none;appearance:none;cursor:pointer;text-align:left;font-family:inherit;
+    display:flex;align-items:center;gap:13px;width:100%;
+    padding:15px 15px;border-radius:14px;border:1.5px solid var(--line);
+    background:#fff;color:var(--ink);font-size:15px;line-height:1.35;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt:hover:not(:disabled){border-color:#a9cdec;background:#f7fbff}
+  .opt:active:not(:disabled){transform:scale(.995)}
+  .opt:disabled{cursor:default}
+  .opt:focus-visible{outline:3px solid #98c6ec;outline-offset:2px}
+  .opt .mk{
+    flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:13px;
+    transition:all .15s ease;
+  }
+  .opt .mk svg{width:16px;height:16px;display:none}
+  .opt .lbl{flex:1}
+
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.correct .mk{background:var(--green);color:#fff}
+  .opt.correct .mk .check{display:block}
+  .opt.correct .mk .letter{display:none}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+  .opt.wrong .mk{background:var(--red);color:#fff}
+  .opt.wrong .mk .cross{display:block}
+  .opt.wrong .mk .letter{display:none}
+
+  .explain{
+    margin-top:16px;padding:14px 15px;border-radius:13px;font-size:13.5px;line-height:1.45;
+    border:1px solid var(--line);background:#f7fafd;color:var(--ink);
+    display:none;
+  }
+  .explain.show{display:block;animation:rise .35s ease both}
+  .explain b{color:var(--blue-deep)}
+  .explain.ok{background:var(--green-soft);border-color:#bfe6cd}
+  .explain.ko{background:var(--red-soft);border-color:#f3c8c3}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .next-row{margin-top:18px;display:none}
+  .next-row.show{display:block}
+
+  /* ---------- Result ---------- */
+  .result{text-align:center;padding:8px 4px}
+  .ring{position:relative;width:150px;height:150px;margin:6px auto 8px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{
+    position:absolute;inset:0;display:grid;place-content:center;
+  }
+  .ring .num b{font-size:40px;color:var(--blue-deep);line-height:1}
+  .ring .num span{font-size:13px;color:var(--muted)}
+  .verdict{font-size:20px;font-weight:800;color:var(--blue-deep);margin-top:6px}
+  .verdict.good{color:var(--green)}
+  .vtext{color:var(--muted);font-size:14.5px;margin:8px auto 20px;max-width:380px}
+  .recap{text-align:left;margin:4px 0 22px;border-top:1px solid var(--line)}
+  .recap .it{display:flex;gap:11px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .recap .dot{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+  .recap .dot svg{width:14px;height:14px}
+  .recap .dot.ok{background:var(--green);color:#fff}
+  .recap .dot.ko{background:var(--red);color:#fff}
+  .recap .rq{font-size:13.5px;color:var(--ink);font-weight:600}
+  .recap .ra{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .recap .ra b{color:var(--green);font-weight:700}
+
+  footer{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  footer .logos{font-weight:700;color:var(--blue-deep);letter-spacing:.01em}
+  .hidden{display:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="crest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      Prévention du risque infectieux
+    </span>
+    <h1>La tenue professionnelle :<br><span class="accent">testez vos connaissances</span></h1>
+    <p class="sub">8 questions pour vérifier vos réflexes sur la tenue de soin et la prévention des infections associées aux soins.</p>
+  </header>
+
+  <!-- INTRO -->
+  <section id="intro" class="card">
+    <div class="pill-row">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>2 minutes</b><span>Un format court, à faire entre deux soins.</span></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <div><b>Correction immédiate</b><span>Une explication s'affiche après chaque réponse.</span></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 6h11l-1.5 4L15 14H4"/></svg></div>
+        <div><b>Référentiel SF2H 2017</b><span>Conforme aux précautions standard en vigueur.</span></div>
+      </div>
+    </div>
+    <button class="btn" id="start">Commencer le quiz</button>
+    <p class="meta">Vos réponses restent sur votre téléphone — aucune donnée n'est enregistrée.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="top">
+      <span class="step">Question <span id="cur">1</span></span>
+      <span class="count">sur <span id="tot">8</span></span>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <h2 class="q" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="next-row" id="nextRow">
+      <button class="btn" id="next">Question suivante</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="card hidden">
+    <div class="result">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="64" fill="none" stroke="#e8f2fb" stroke-width="14"/>
+          <circle id="ringFill" cx="75" cy="75" r="64" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1166a8"/><stop offset="1" stop-color="#1f9d57"/></linearGradient></defs>
+        </svg>
+        <div class="num"><b id="score">0</b><span>/ <span id="scoreTot">8</span></span></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <p class="vtext" id="vtext"></p>
+      <div class="recap" id="recap"></div>
+      <button class="btn ghost" id="restart">Recommencer le quiz</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logos">IFSI · CH Châteaudun &nbsp;|&nbsp; ARS Centre-Val de Loire &nbsp;|&nbsp; Université de Tours</div>
+    <div style="margin-top:6px">ESI — Promotion 2025-2028 · Hygiène, prévention, sécurité</div>
+  </footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q:"À quelle fréquence la tenue professionnelle doit-elle être changée ?",
+    o:["Quotidiennement","Une fois par semaine","À chaque pause","Seulement si elle est visiblement sale"],
+    c:0,
+    e:"La tenue doit être propre, dédiée au soin et changée chaque jour, même sans salissure visible."
+  },
+  {
+    q:"Quelle longueur de manches est recommandée pendant les soins ?",
+    o:["Manches longues fermées","Manches courtes","Manches simplement retroussées","La longueur n'a pas d'importance"],
+    c:1,
+    e:"Les manches courtes permettent une hygiène des mains efficace jusqu'au-dessus du poignet."
+  },
+  {
+    q:"Quels bijoux peut-on porter pendant les soins ?",
+    o:["Une alliance simple","Une montre discrète","Des bracelets retirés au lavage","Aucun bijou"],
+    c:3,
+    e:"Bagues, bracelets et montres sont des réservoirs microbiens : aucun bijou n'est admis pour les soins."
+  },
+  {
+    q:"Concernant les ongles, que faut-il respecter ?",
+    o:["Un vernis clair est toléré","Des faux ongles s'ils sont courts","Ongles courts, sans vernis ni faux ongles","La résine est autorisée"],
+    c:2,
+    e:"Ongles courts, sans vernis, faux ongles ni résine : ils retiennent les micro-organismes et gênent le lavage."
+  },
+  {
+    q:"Les chaussures professionnelles doivent être :",
+    o:["Fermées et nettoyables","Ouvertes pour aérer le pied","En tissu souple","Les mêmes que celles portées en ville"],
+    c:0,
+    e:"Des chaussures fermées et nettoyables protègent des projections et des piquants, et se désinfectent facilement."
+  },
+  {
+    q:"La tenue professionnelle peut-elle sortir de l'hôpital ?",
+    o:["Oui, pour la laver chez soi","Oui, pendant les trajets","Oui, si elle est recouverte d'un manteau","Non, jamais"],
+    c:3,
+    e:"La tenue ne doit pas quitter l'établissement : elle pourrait diffuser des germes hors de l'hôpital."
+  },
+  {
+    q:"Pourquoi la peau, les cheveux et les bijoux posent-ils problème ?",
+    o:["Ils gênent les gestes techniques","Ce sont des réservoirs microbiens","Ils sont peu esthétiques","Ils abîment la blouse"],
+    c:1,
+    e:"Ils hébergent des micro-organismes qui peuvent être transmis au patient par contact direct ou indirect."
+  },
+  {
+    q:"Que désigne le sigle BMR ?",
+    o:["Bactérie Moyennement Résistante","Bilan Microbiologique Régional","Bactérie Multi-Résistante","Barrière Microbienne Renforcée"],
+    c:2,
+    e:"Une tenue inadaptée favorise la diffusion des BMR/BHRe et augmente le risque d'infections associées aux soins."
+  }
+];
+
+const $ = s => document.querySelector(s);
+const intro=$("#intro"), quiz=$("#quiz"), result=$("#result");
+let idx=0, score=0, answered=false;
+const record=[];
+
+$("#tot").textContent = QUESTIONS.length;
+$("#scoreTot").textContent = QUESTIONS.length;
+
+function show(el){[intro,quiz,result].forEach(s=>s.classList.add("hidden"));el.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+
+function render(){
+  answered=false;
+  const item=QUESTIONS[idx];
+  $("#cur").textContent=idx+1;
+  $("#fill").style.width=((idx)/QUESTIONS.length*100)+"%";
+  $("#qtext").textContent=item.q;
+  const opts=$("#opts"); opts.innerHTML="";
+  const letters=["A","B","C","D"];
+  item.o.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.type="button";
+    b.innerHTML=`<span class="mk"><span class="letter">${letters[i]}</span>`+
+      `<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>`+
+      `<svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>`+
+      `<span class="lbl">${txt}</span>`;
+    b.addEventListener("click",()=>choose(i));
+    opts.appendChild(b);
+  });
+  const ex=$("#explain"); ex.className="explain"; ex.innerHTML="";
+  $("#nextRow").classList.remove("show");
+  $("#next").textContent = idx===QUESTIONS.length-1 ? "Voir mon résultat" : "Question suivante";
+}
+
+function choose(i){
+  if(answered) return;
+  answered=true;
+  const item=QUESTIONS[idx];
+  const correct=item.c;
+  const nodes=document.querySelectorAll(".opt");
+  nodes.forEach((n,j)=>{
+    n.disabled=true;
+    if(j===correct) n.classList.add("correct");
+    if(j===i && i!==correct) n.classList.add("wrong");
+  });
+  const ok = i===correct;
+  if(ok) score++;
+  record.push({q:item.q, ok, answer:item.o[i], right:item.o[correct]});
+  const ex=$("#explain");
+  ex.classList.add("show", ok?"ok":"ko");
+  ex.innerHTML = `<b>${ok?"Bonne réponse.":"Réponse attendue : "+item.o[correct]+"."}</b> ${item.e}`;
+  $("#fill").style.width=((idx+1)/QUESTIONS.length*100)+"%";
+  $("#nextRow").classList.add("show");
+}
+
+$("#start").addEventListener("click",()=>{show(quiz);render();});
+$("#next").addEventListener("click",()=>{
+  if(idx<QUESTIONS.length-1){idx++;render();}
+  else finish();
+});
+$("#restart").addEventListener("click",()=>{idx=0;score=0;record.length=0;show(quiz);render();});
+
+function finish(){
+  show(result);
+  $("#score").textContent=score;
+  const pct=score/QUESTIONS.length;
+  const ring=$("#ringFill"); const circ=402;
+  setTimeout(()=>{ring.style.transition="stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)";ring.style.strokeDashoffset=circ*(1-pct);},120);
+
+  const v=$("#verdict"), vt=$("#vtext");
+  if(pct===1){v.textContent="Sans-faute, bravo !";v.classList.add("good");vt.textContent="Vos réflexes sur la tenue de soin sont parfaitement acquis. Continuez à montrer l'exemple au quotidien.";}
+  else if(pct>=0.75){v.textContent="Très bon résultat";vt.textContent="Vous maîtrisez l'essentiel. Revoyez les quelques points manqués pour viser le sans-faute.";}
+  else if(pct>=0.5){v.textContent="Des bases à consolider";vt.textContent="Quelques réflexes sont encore à ancrer. Reprenez les explications, chaque détail compte pour le patient.";}
+  else{v.textContent="À revoir ensemble";vt.textContent="La tenue est une vraie barrière contre l'infection. Reprenez l'affiche et le quiz pour ancrer les bons gestes.";}
+
+  const recap=$("#recap"); recap.innerHTML="";
+  record.forEach((r,i)=>{
+    const it=document.createElement("div"); it.className="it";
+    it.innerHTML=`<span class="dot ${r.ok?'ok':'ko'}">`+
+      (r.ok
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`)+
+      `</span><div><div class="rq">${i+1}. ${r.q}</div>`+
+      (r.ok?``:`<div class="ra">Bonne réponse : <b>${r.right}</b></div>`)+`</div>`;
+    recap.appendChild(it);
+  });
+}
+</script>
+</body>
+</html>
